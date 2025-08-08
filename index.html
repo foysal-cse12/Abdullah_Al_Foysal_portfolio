@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Al Foysal - Data Scientist Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .title {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            background: rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .experience-item, .project-item, .education-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.03), rgba(118, 75, 162, 0.03));
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-header, .project-header, .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title, .project-title, .degree {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .company, .tech-stack, .institution {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .date {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            padding: 4px 12px;
+            background: rgba(127, 140, 141, 0.1);
+            border-radius: 15px;
+        }
+
+        .description {
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .description ul {
+            padding-left: 20px;
+        }
+
+        .description li {
+            margin-bottom: 8px;
+        }
+
+        .tech-stack-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .publications {
+            display: grid;
+            gap: 15px;
+        }
+
+        .publication-item {
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+            border-radius: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .publication-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .publication-authors {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .publication-venue {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .publication-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .publication-link:hover {
+            text-decoration: underline;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn {
+            padding: 8px 15px;
+            background: transparent;
+            border: none;
+            border-radius: 20px;
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .contact-info {
+                gap: 15px;
+            }
+            
+            .experience-header, .project-header, .education-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .navbar {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1001;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <div class="floating-shapes" id="floatingShapes"></div>
+
+    <nav class="navbar">
+        <button class="nav-btn active" onclick="scrollToSection('header')">Home</button>
+        <button class="nav-btn" onclick="scrollToSection('skills')">Skills</button>
+        <button class="nav-btn" onclick="scrollToSection('experience')">Experience</button>
+        <button class="nav-btn" onclick="scrollToSection('projects')">Projects</button>
+        <button class="nav-btn" onclick="scrollToSection('education')">Education</button>
+        <button class="nav-btn" onclick="scrollToSection('publications')">Publications</button>
+    </nav>
+
+    <div class="container">
+        <header class="header" id="header">
+            <div class="profile-img">AF</div>
+            <h1>Abdullah Al Foysal</h1>
+            <div class="title">Data Scientist & ML Engineer</div>
+            <div class="contact-info">
+                <a href="mailto:foysal.cse12@gmail.com" class="contact-item">
+                    📧 foysal.cse12@gmail.com
+                </a>
+                <a href="tel:+4915789649395" class="contact-item">
+                    📱 +49 157 896 49395
+                </a>
+                <a href="https://www.linkedin.com/in/abdullah-al-foysal-5a7417131/" class="contact-item" target="_blank">
+                    🔗 LinkedIn
+                </a>
+                <a href="https://github.com/foysal-cse12" class="contact-item" target="_blank">
+                    💻 GitHub
+                </a>
+                <div class="contact-item">
+                    📍 Wolfsburg, Germany
+                </div>
+            </div>
+        </header>
+
+        <section class="section" id="skills">
+            <h2>🛠️ Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Arduino</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>ML/AI Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">NLTK</span>
+                        <span class="skill-tag">SpaCy</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Frameworks</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">CodeIgniter</span>
+                        <span class="skill-tag">Yii</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">SpringBoot</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">GIT</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Hardware & IoT</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">ESP8266</span>
+                        <span class="skill-tag">Raspberry Pi</span>
+                        <span class="skill-tag">BME688</span>
+                        <span class="skill-tag">ENS160</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">English (Fluent)</span>
+                        <span class="skill-tag">German (B1)</span>
+                        <span class="skill-tag">Bangla (Native)</span>
+                        <span class="skill-tag">Hindi (Fluent)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <h2>💼 Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="job-title">Data Scientist</div>
+                        <div class="company">Genie Enterprise Inc., Ludwigshafen, Germany</div>
+                    </div>
+                    <div class="date">May 2022 - Present</div>
+                </div>
+                <div class="description">
+                    <ul>
+                        <li>Collaborated with various clients from different industries on multiple data science projects</li>
+                        <li>Built NLP-based in-house products and client services using state-of-the-art models</li>
+                        <li>Developed document layout analysis tool and LLM/RAG-based chatbot for legal firms using LangChain</li>
+                        <li>Implemented machine learning solutions for object detection using detectron, yolov7, and large language models like Llama, Falcon, Zephyr</li>
+                        <li>Contributing to research division by exploring new technologies in NLP and computer vision</li>
+                        <li>Worked with Scrum and Agile methodologies</li>
+                    </ul>
+                </div>
+                <div class="tech-stack-tags">
+                    <span class="tech-tag">PyTorch</span>
+                    <span class="tech-tag">TensorFlow</span>
+                    <span class="tech-tag">LangChain</span>
+                    <span class="tech-tag">OpenCV</span>
+                    <span class="tech-tag">Haystack</span>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="job-title">Master Thesis Student</div>
+                        <div class="company">Genie Enterprise Inc., Ludwigshafen, Germany</div>
+                    </div>
+                    <div class="date">March 2021 - October 2021</div>
+                </div>
+                <div class="description">
+                    <ul>
+                        <li>Worked on NLP problem: Long Text Summarization using text segmentation method</li>
+                        <li>Proposed method can use any state-of-the-art text summarization model to solve long text summarization problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <div class="job-title">Intern</div>
+                        <div class="company">Genie Enterprise Inc., Ludwigshafen, Germany</div>
+                    </div>
+                    <div class="date">July 2020 - December 2020</div>
+                </div>
+                <div class="description">
+                    <ul>
+                        <li>Worked on variety of NLP problems, mostly unsupervised</li>
+                        <li>Developed text analyzer tool for studying, analyzing and interpreting text</li>
+                        <li>Trained text similarity models using state-of-the-art libraries</li>
+                        <li>Tested web applications using Selenium</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <h2>🚀 Featured Projects</h2>
+            
+            <div class="project-item">
+                <div class="project-header">
+                    <div>
+                        <div class="project-title">Genie ASR</div>
+                        <div class="tech-stack">Real-time Medical Speech Recognition</div>
+                    </div>
+                </div>
+                <div class="description">
+                    Built a real-time speech recognition tool for the medical domain to help doctors transcribe speech instantly. Features include real-time transcription, speaker diarization, automatic spelling correction for medical terms, and multi-user support with local data privacy.
+                </div>
+                <div class="tech-stack-tags">
+                    <span class="tech-tag">Whisper</span>
+                    <span class="tech-tag">Diart</span>
+                    <span class="tech-tag">T5</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Python</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-header">
+                    <div>
+                        <div class="project-title">Qualodoromat</div>
+                        <div class="tech-stack">Digital Nose for Automotive Industry</div>
+                    </div>
+                </div>
+                <div class="description">
+                    Federally-funded project collaborating with KIMW and Umwelt Campus Trier. Building a digital nose for automobile products using Mox and photoacoustic sensors integrated into robotic arms. Applied machine learning to classify and quantify odor levels in automotive components.
+                </div>
+                <div class="tech-stack-tags">
+                    <span class="tech-tag">BME688</span>
+                    <span class="tech-tag">ESP32</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Machine Learning</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-header">
+                    <div>
+                        <div class="project-title">Genie Reader</div>
+                        <div class="tech-stack">NLP Document Analysis Tool</div>
+                    </div>
+                </div>
+                <div class="description">
+                    Built an NLP-based document analyzing tool that automates routine corporate tasks. Communicated between sales and management teams to understand business needs and translated business requirements into technical stories.
+                </div>
+                <div class="tech-stack-tags">
+                    <span class="tech-tag">Angular</span>
+                    <span class="tech-tag">SpringBoot</span>
+                    <span class="tech-tag">Elasticsearch</span>
+                    <span class="tech-tag">NLP</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-header">
+                    <div>
+                        <div class="project-title">Viridium</div>
+                        <div class="tech-stack">Database Schema Understanding & Entity Mapping</div>
+                    </div>
+                </div>
+                <div class="description">
+                    Built NLP and Object Detection based tool that understands database schemas and creates mapping instances among entities. Integrated QA models and ML-based similarity indices for real-time applications.
+                </div>
+                <div class="tech-stack-tags">
+                    <span class="tech-tag">AngularJS</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">SpringBoot</span>
+                    <span class="tech-tag">OCR</span>
+                    <span class="tech-tag">IBM DB2</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <h2>🎓 Education</h2>
+            
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">International Masters in Data Analytics</div>
+                        <div class="institution">University of Hildesheim, Germany</div>
+                    </div>
+                    <div class="date">October 2017 - December 2021</div>
+                </div>
+                <div class="description">
+                    <strong>Key Courses:</strong> Machine Learning, Information Retrieval, Big Data Analytics, Business Analytics, Planning and Optimal Control, Modern Optimization Techniques
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">Bachelor of Science in Computer Science Engineering</div>
+                        <div class="institution">American International University, Bangladesh</div>
+                    </div>
+                    <div class="date">May 2012 - September 2016</div>
+                </div>
+                <div class="description">
+                    <strong>Key Courses:</strong> Operating Systems, Data Structures, Analysis of Algorithms, Artificial Intelligence, Networking, Databases, Computer Graphics, Web Technologies
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="publications">
+            <h2>📚 Publications</h2>
+            <div class="publications">
+                <div class="publication-item">
+                    <div class="publication-title">Who Needs External References?—Text Summarization Evaluation Using Original Documents</div>
+                    <div class="publication-authors">Al Foysal, Abdullah, and Ronald Böck</div>
+                    <div class="publication-venue">AI 4.4 (2023): 970 | <a href="#" class="publication-link">Paper Link</a></div>
+                </div>
+
+                <div class="publication-item">
+                    <div class="publication-title">Is there Text in Wine? – S+U Learning-based Named Entity Recognition and Triplet Extraction from Wine Aroma Descriptors</div>
+                    <div class="publication-authors">Venkateswaran, S., Al Foysal, A., Shaik, N. B., Böck, R.</div>
+                    <div class="publication-venue">ESSV2024 | <a href="#" class="publication-link">Paper Link</a></div>
+                </div>
+
+                <div class="publication-item">
+                    <div class="publication-title">Structured review on rag-and multi-agent frameworks: literature overview</div>
+                    <div class="publication-authors">Md Monsur Ali, Abdullah Al Foysal, Siddarth Venkateswaran, Ronald Böck</div>
+                    <div class="publication-venue">ESSV2025 | <a href="#" class="publication-link">Paper Link</a></div>
+                </div>
+
+                <div class="publication-item">
+                    <div class="publication-title">Structured review on rag-and multi-agent frameworks: application-based assessment</div>
+                    <div class="publication-authors">Md Monsur Ali, Abdullah Al Foysal, Siddarth Venkateswaran, Ronald Böck</div>
+                    <div class="publication-venue">ESSV2025 | <a href="#" class="publication-link">Paper Link</a></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Smooth scrolling to sections
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+            
+            // Update active nav button
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollProgress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollProgress + '%';
+        });
+
+        // Create floating shapes animation
+        function createFloatingShapes() {
+            const shapesContainer = document.getElementById('floatingShapes');
+            const numShapes = 15;
+            
+            for (let i = 0; i < numShapes; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                shape.style.left = Math.random() * 100 + '%';
+                shape.style.width = shape.style.height = Math.random() * 100 + 50 + 'px';
+                shape.style.animationDelay = Math.random() * 20 + 's';
+                shape.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                shapesContainer.appendChild(shape);
+            }
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingShapes();
+        });
+
+        // Update active nav button based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = ['header', 'skills', 'experience', 'projects', 'education', 'publications'];
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element.offsetTop <= window.scrollY + 100) {
+                    current = section;
+                }
+            });
+            
+            navButtons.forEach((btn, index) => {
+                btn.classList.remove('active');
+                if (sections[index] === current) {
+                    btn.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
